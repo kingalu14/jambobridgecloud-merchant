@@ -1,0 +1,283 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "react-quill-new/dist/quill.snow.css";
+
+/* Brand Colors */
+:root {
+  --primary: #32a69b; /* teal */
+  --secondary: #34a59b; /* aqua */
+  --accent: #13434e; /* deep navy */
+  --highlight: #f7c032; /* golden yellow */
+  --background: #ffffff;
+  --foreground: #13434e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  color: #193d4a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-symbol {
+  display: block;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.brand-word {
+  display: grid;
+  gap: 4px;
+}
+
+.merchant-sidebar-collapsed .brand--compact {
+  gap: 0;
+}
+
+.merchant-sidebar-collapsed .brand--compact .brand-word {
+  display: none;
+}
+
+.brand-word strong {
+  color: #193d4a;
+  font: 800 20px/1 "Manrope", "DM Sans", sans-serif;
+  letter-spacing: -0.06em;
+}
+
+.brand-word strong span {
+  color: #087f73;
+}
+
+.brand-word .brand-tagline {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  justify-self: start;
+  border: 1px solid #e3b647;
+  border-radius: 999px;
+  padding: 2px 6px;
+  background: #e3b647;
+  color: #193d4a;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.auth-layout .brand {
+  margin: 0 auto 1.5rem;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --primary: #32a69b;
+    --secondary: #34a59b;
+    --accent: #13434e;
+    --highlight: #f7c032;
+  }
+}
+
+body {
+  @apply bg-[var(--background)] text-[var(--foreground)] font-sans;
+  overflow-x: clip;
+}
+
+@media (max-width: 760px) {
+  .brand-symbol {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-word strong {
+    font-size: 18px;
+  }
+
+  .brand-word .brand-tagline {
+    font-size: 6.5px;
+    padding: 2px 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-symbol {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .brand-word strong {
+    font-size: 16px;
+  }
+
+  .brand-word .brand-tagline {
+    font-size: 6px;
+    padding: 1px 5px;
+  }
+}
+
+.auth-layout {
+  color-scheme: light;
+}
+
+.auth-layout input:not([type="checkbox"]),
+.auth-layout textarea,
+.auth-layout select {
+  color: #0f172a;
+}
+
+.auth-layout input::placeholder,
+.auth-layout textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply bg-[var(--highlight)] text-white px-4 py-2 rounded shadow transition-colors;
+}
+.btn-primary:hover {
+  @apply bg-yellow-500;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-800 px-4 py-2 rounded transition-colors;
+}
+.btn-secondary:hover {
+  @apply bg-gray-300;
+}
+
+/* Card container */
+.card {
+  @apply bg-white p-6 rounded-lg shadow mb-6;
+}
+
+/* Section titles */
+.section-title {
+  @apply text-lg font-medium text-gray-700 mb-4;
+}
+
+/* Form labels */
+.form-label {
+  @apply block text-sm font-medium text-gray-700 mb-1;
+}
+
+/* Inputs */
+.form-input {
+  @apply w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-[var(--primary)] focus:border-[var(--primary)];
+}
+
+/* Selects */
+.form-select {
+  @apply w-full border border-gray-300 rounded-md px-3 py-2 bg-white focus:ring-[var(--primary)] focus:border-[var(--primary)];
+}
+
+/* Textareas */
+.form-textarea {
+  @apply w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-[var(--primary)] focus:border-[var(--primary)];
+}
+
+.rich-text-editor .ql-toolbar.ql-snow {
+  border: 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0.5rem;
+}
+
+.rich-text-editor .ql-container.ql-snow {
+  border: 0;
+  font-family: inherit;
+}
+
+.rich-text-editor .ql-editor {
+  min-height: 7rem;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  color: #1e293b;
+}
+
+.rich-text-editor--tall .ql-editor {
+  min-height: 8rem;
+}
+
+.rich-text-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rich-text-output p,
+.rich-text-output div {
+  margin: 0.5rem 0;
+}
+
+.rich-text-output h2,
+.rich-text-output h3,
+.rich-text-output h4 {
+  margin: 0.75rem 0 0.35rem;
+  font-weight: 600;
+}
+
+.rich-text-output ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.rich-text-output ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.rich-text-output blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 0.75rem;
+  color: #475569;
+}
+
+.rich-text-output a {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+/* Drag-and-drop upload zone */
+.upload-zone {
+  @apply flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 text-gray-500 cursor-pointer hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors;
+}
+
+/* Table for variants */
+.table {
+  @apply w-full border-collapse border border-gray-200 rounded-md;
+}
+.table th {
+  @apply bg-gray-100 text-left px-3 py-2 text-sm font-medium text-gray-700;
+}
+.table td {
+  @apply border-t border-gray-200 px-3 py-2 text-sm text-gray-600;
+}
+
+/* Footer action bar */
+.footer-actions {
+  @apply mt-8 flex justify-end space-x-4;
+}
